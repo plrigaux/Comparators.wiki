@@ -12,9 +12,9 @@ and I decided to implemented them as well.
 
 For now, here the implemented comparators.
 
-* [Natural Order Comparator]: A configurable comparator that sort strings with 
+* [Natural Order Comparator](Natural Order Comparator): A configurable comparator that sort strings with 
 numerical component in the natural order.
 
-* [Insesitive Comparators]: Different comparators that handle white space.
+* [Insensitive Comparator](Insensitive Comparator): Comparators that handle different insensitive strategies.
 
-* [Other Comparators]: Other trivial comparators.
+* [Other Comparators](Other Comparators): Other trivial comparators.
