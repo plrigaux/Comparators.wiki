@@ -1,4 +1,4 @@
-# Comparators
+# Purpose
 
 This is a library that provide different type of comparators. 
 
