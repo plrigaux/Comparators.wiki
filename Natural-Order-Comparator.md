@@ -3,10 +3,9 @@
 # Introduction
 
 
-This Java library performs "Natural Order" comparisons of strings in Java. Copyright (C) 2016 by Pierre-Luc Rigaux plrigaux@gmail.com.
+This Java library performs "Natural Order" comparisons of strings in Java.
 
-
-It is based on the work of : 
+It was inspired by the work of : 
 
 * Pierre-Luc Paour <https://github.com/paour/natorder>
 * David Koelle <http://www.davekoelle.com/alphanum.html>
