@@ -35,3 +35,16 @@ The created comparators are immutable, in other word unchangeable. The advantage
 * Automatically thread-safe and have no synchronization issues.
 * Safe for use by untrusted libraries.
 
+## Avoid string copy
+
+For the sake of performance, the library avoid to make string copy or manipulation for comparing strings. 
+
+For example, it's easy to make a comparator that ignore whitespaces as shown in the snippet bellow. 
+
+```java
+s1.replace("\\s", "").compareTo(s2.replace("\\s", ""))
+```
+
+Behind the scene the above snippet creates two [Pattern](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) objects that need to compile the regular expression and then create a new string for both `s1` and `s2`. We can hope that the JVM perform some optimization.
+
+For code that needs to do the job, the above snippet is more than perfectly fine, but for a library an extra effort can be done.
