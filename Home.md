@@ -1,6 +1,6 @@
 # Purpose
 
-This is a library that provide different type of comparators. 
+This is a library that provide a tool set  of comparators. 
 
 # History
 
