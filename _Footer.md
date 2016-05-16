@@ -1,1 +1,1 @@
-Copyright (C) 2016 by Pier Rigaux plrigaux@gmail.com.
+Copyright (C) 2016 by Pier Rigaux plrigaux@gmail.com. Under Apache 2.0 licence.
