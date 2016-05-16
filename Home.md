@@ -47,7 +47,7 @@ s1.replace("\\s", "").compareTo(s2.replace("\\s", ""))
 
 Behind the scene the above snippet creates two [Pattern](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) objects that need to compile two time the regular expression and then create a new string for both `s1` and `s2`. We can hope that the JVM can perform some optimization.
 
-For code that needs to do the job, the above snippet is more than perfectly fine, but for a library an extra effort can be done.
+For code that needs to do the job in 5 min coding, the above snippet is more than perfectly fine, but for a library an extra effort can be done.
 
 ## Provide the feature
 
