@@ -60,6 +60,6 @@ The library focus on delivering features to programmers. Optimization could be d
 
 ## Not just String
 
-The [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html) is the cornerstone of Java and until now serve us very well. 
+The [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html) is the cornerstone of Java and until now it serves us very well. 
 
-The library wants to be more flexible and allows comparison of [CharSquence](https://docs.oracle.com/javase/8/docs/api/java/lang/CharSequence.html). This allows to to be able to compare CharBuffer, StringBuilder, String ... without converting them prior to String.  
+The library wants to be more flexible and allows comparison of objects that implements the [CharSquence](https://docs.oracle.com/javase/8/docs/api/java/lang/CharSequence.html) interface. This allows to to be able to compare CharBuffer, StringBuilder, String and others without converting them prior to String.
