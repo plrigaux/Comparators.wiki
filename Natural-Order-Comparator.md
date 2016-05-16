@@ -9,6 +9,7 @@ It was inspired by the work of :
 
 * Pierre-Luc Paour <https://github.com/paour/natorder>
 * David Koelle <http://www.davekoelle.com/alphanum.html>
+* Martin Pool <https://github.com/sourcefrog/natsort>
 
 This [article](http://blog.codinghorror.com/sorting-for-humans-natural-sort-order/) by Jeff Atwood on Coding Horror explains the problematic of the need of a natural ordering library.
 
