@@ -51,11 +51,15 @@ For code that needs to do the job, the above snippet is more than perfectly fine
 
 ## Provide the feature
 
-As said [Donald Knuth](https://en.wikiquote.org/wiki/Donald_Knuth)
-
-> optimization is the root of all evil
+Optimization is the root of all evil. as said [Donald Knuth](https://en.wikiquote.org/wiki/Donald_Knuth)
 
 > The real problem is that programmers have spent far too much time worrying about efficiency in the wrong places and at the wrong times; premature optimization is the root of all evil (or at least most of it) in programming.
 We focus to provide the feature first. If some optimization can be done, it will be done after. 
 
-Optimization is the root of all evil.
+The library focus on delivering features to programmers. Optimization could be done afterward.
+
+## Not just String
+
+The [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html) is the cornerstone of Java and until now serve us very well. 
+
+The library wants to be more flexible and allows comparison of [CharSquence](https://docs.oracle.com/javase/8/docs/api/java/lang/CharSequence.html). This allows to to be able to compare CharBuffer, StringBuilder, String ... without converting them prior to String.  
