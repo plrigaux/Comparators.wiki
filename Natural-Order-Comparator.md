@@ -163,8 +163,25 @@ The comparator collapse series of continuous white spaces and treat then as one 
 
 ### Space trimming
 
-The comparator can ignore white space at the beginning, at the end or at both end of the string.
+The comparator can ignore white spaces at the beginning with `leftTrim()`, at the end with `rightTrim()` or at both ends of the string with `trim()`.
 
+```java
+Comparator<CharSequence> comp = NaturalComparator.primary().leftTrim()
+
+//Gives: "Doc5.doc" == "  Doc5.doc"
+```
+
+```java
+Comparator<CharSequence> comp = NaturalComparator.primary().rightTrim()
+
+//Gives: "Doc5.doc" == "Doc5.doc    "
+```
+
+```java
+Comparator<CharSequence> comp = NaturalComparator.primary().trim()
+
+//Gives: "Doc5.doc" == "  Doc5.doc    "
+```
 
 ## Custom comparator
 
