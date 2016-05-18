@@ -73,8 +73,11 @@ This provides two benefits, which are:
 1. Increasing processing performance. 
 
 ### Negative numbers
+```
+Comparator<CharSequence> comp =  NaturalComparator.primary().negative()
+```
 
-The comparator takes case of strings representing negative numbers. Which means that it 
+The comparator takes case of strings representing negative numbers. Which means concretely that it 
 considers that "-10" is smaller than "-1".
 
 It considers a negative number if an hyphen ('-') is ahead a digit and if the hyphen:
@@ -82,16 +85,12 @@ It considers a negative number if an hyphen ('-') is ahead a digit and if the hy
 1. is at the begin of the string OR
 1. there is a whitespace before the hyphen. 
 
+If those conditions aren't met, we can consider the hyphen as a mere separator, as in `"Something-45"' or `"123-456"`. 
 ```
-Comparator<CharSequence> comp =  NaturalComparator.primary().negative()
 
+Example:
+```
 "-456" < "-43" < "-3" < "3" < "test -467" < "test 467"
-```
-
-If those conditions aren't met, we can consider the hyphen as a mere separator.
-
-```
-"Something-45", "123-456" 
 ```
 
 ### Decimal numbers
