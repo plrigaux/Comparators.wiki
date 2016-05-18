@@ -186,14 +186,36 @@ Example:
 
 ## Custom comparator
 
-### Internationalization (I18n)
-The comparator can be adjusted to compare compare strings lexicographically, according to a specific locale.
-
-
-The Collator class performs locale-sensitive String comparison. You use this class to build searching and sorting routines for natural language text.
+The non-numeric portion can be customized.
 
 ### Case insensitive
-
+```java
+Comparator<CharSequence> comp = NaturalComparator.primary().ignoreCase()
+```
 The comparator can be adjusted to compare strings ignoring case difference.
 
 Note that this method does not take locale into account, and will result in an unsatisfactory ordering for certain locale. The java.text package provides collators to allow locale-sensitive ordering.
+
+```java
+"Albert Einstein" == "albert einstein" < "Max Planck"
+```
+### Internationalization (I18n)
+```
+Collator collator = Collator.getInstance(new Locale("fr","FR"));
+Comparator<CharSequence> comp = NaturalComparator.primary().alphaCollator(collator);
+```
+The comparator can be adjusted to compare compare strings lexicographically, according to a specific locale. In other words in according to the desired language.
+
+The Collator class performs locale-sensitive String comparison. You use this class to build searching and sorting routines for natural language text. For more details, go to see this [Tutorial](https://docs.oracle.com/javase/tutorial/i18n/text/locale.html).
+
+Example for French:
+```
+"peach" < "pêche" < "péché" < "sin"
+```
+
+Example for English:
+```
+"peach" < "péché" < "pêche" < "sin"
+```
+
+### Collator
