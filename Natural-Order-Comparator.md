@@ -43,22 +43,20 @@ It's easy to find on the Web different algorithms to compare in "Natural Order",
 * I18n
 * ...
 
-# Example
+## Example
  
 ```java
-
 Comparator<Charsequece> comparator = NaturalComparator.getComparator();
 
 String[] array = {"z101.doc", "z4.doc", "z102.doc"};
 
 Arrays.sort(array, comparator);
 
-> Gives: "z4.doc", "z101.doc", "z102.doc"
+// Gives: "z4.doc", "z101.doc", "z102.doc"
 
 ```
-> Gives: "z4.doc", "z101.doc", "z102.doc"
 
-## Numbers
+# Numbers
 
 The comparator compares numbers in the natural form order. Basically the order that we learned at school and we are used to.
 
@@ -72,25 +70,32 @@ This provides two benefits, which are:
 1. Allowing numbers beyond the limits of the language native numeric type.
 1. Increasing processing performance. 
 
-### Primary
+## Primary
 ```java
 Comparator<CharSequence> comp =  NaturalComparator.primary()
 ```
+
+The library extract, according to chosen modifiers (see below), the number from the string and compare _only_ its numeric value. It treats leading zeros and whitespaces as non significant.
+	
+
+
+Example:
 ```java
 "Doc 5.doc" == "Doc5.doc" == "Doc05.doc" < "Doc05.2.doc" == "Doc05.02.doc"
 ```
-### Secondary
+## Secondary
 ```java
 Comparator<CharSequence> comp =  NaturalComparator.secondary()
 ```
+Same as `primary()` with the exception that it looks at leading and trailing whitespaces and  zeros around numbers to differentiate them.
 
-
+Example:
 ```java
 "Doc5.doc" < "Doc 5.doc" < "Doc05.doc" < "Doc05.2.doc" < "Doc05.02.doc"
 ```
-### Negative numbers
+As you know the leading and tailing zeros (after the decimal point) have no numerical significance, but it may have an aesthetic one. Choosing `secondary()` a can be useful is you want to sort in a definitive order similar string number, like comparing software versions.
 
-### Negative numbers
+## Negative numbers
 ```java
 Comparator<CharSequence> comp =  NaturalComparator.primary().negative()
 ```
@@ -98,10 +103,12 @@ Comparator<CharSequence> comp =  NaturalComparator.primary().negative()
 The comparator handles strings representing negative numbers. Which means concretely that it 
 considers that "-10" is smaller than "-1".
 
-It considers a negative number if an hyphen ('-') is ahead a digit and if the hyphen:
+It considers string as negative number only if: 
 
-1. is at the begin of the string OR
-1. there is a whitespace before the hyphen. 
+1. an hyphen ('-') is ahead a digit AND 
+1. if the hyphen:
+  1. is at the begin of the string OR
+  1. there is a whitespace before the hyphen. 
 
 If those conditions aren't met, we can consider the hyphen as a mere separator, as in `"Something-45"` or `"123-456"`. 
 
@@ -110,62 +117,63 @@ Example:
 "-456" < "-43" < "-3" < "3" < "test -467" < "test 467"
 ```
 
-### Decimal numbers
+## Decimal numbers
 ```java
 Comparator<CharSequence> comp =  NaturalComparator.primary().decimal()
 ```
-The comparator also takes care of the number decimal part. Honestly, we don't know in real life example when it can be useful, never the less for sake of consistency we decided to include this feature.
+The comparator also takes care of the number decimal part. It handles the portion after the dot '.' as decimal. 
 
 Example:
 ```java
 "0.3" < "0.33" < "3.456456345634563423467" < "10" 
 ```
-### Real numbers
+
+_Note:_ If `primary()` is chosen, the comparator ignores trailing zeros. This is not the case if `secondary()` mode is chosen.
+
+## Real numbers
 ```java
 Comparator<CharSequence> comp = NaturalComparator.primary().real()
 //equivalent to
 Comparator<CharSequence> comp = NaturalComparator.primary().decimal().negative()
 ```
-If you want to handle real numbers representations you can use both  `decimal()` and `negative()` modifiers or use `real()`.
+If you want to handle real numbers representations you can use both together `decimal()` with `negative()` or use only the `real()` modifier.
 
 Example:
 ```java
 "-123" < "-12" < "-1.1532456" < "-1.15" < "-1.1" < "-1" < "-0.99999999999" < "-0.99" < "-0.15" < "-0.1" < "0" < "0.1" < "0.15" < "1" < "1.1" < "1.15" < "11.1" < "11.67" < "11.6756745674" < "11.68" < "12" < "123"
 ```
 
-### Leading and tailing zeros
+#Character handling modifier
 
-As you know the leading and tailing zeros (after the decimal point) have no numerical significance, but it may have an aesthetic one. Zero padding can also be used to sort numerical value in natural order. The comparator will ignore leading and tailing zeros if PRIMARY mode chosen.
-
-### Space handling
+## Space handling
 
 The comparator has different ways to handle white spaces.
 
 Note: for now the comparator only handle white spaces and NOT horizontal spaces the nonbraking space \u00A0.
 
-#### Space insensitive
+### Space insensitive
 
 The comparator doesn't take in account any white spaces in the string.
 
 
-#### Space repetition insensitive
+### Space repetition insensitive
 
 The comparator collapse series of continuous white spaces and treat then as one space.
 
-#### Space trimming
+### Space trimming
 
 The comparator can ignore white space at the beginning, at the end or at both end of the string.
 
 
-### Custom comparator
+## Custom comparator
 
-#### Internationalization (I18n)
+### Internationalization (I18n)
 The comparator can be adjusted to compare compare strings lexicographically, according to a specific locale.
 
 
 The Collator class performs locale-sensitive String comparison. You use this class to build searching and sorting routines for natural language text.
 
-#### Case insensitive
+### Case insensitive
 
 The comparator can be adjusted to compare strings ignoring case difference.
 
@@ -173,15 +181,6 @@ Note that this method does not take locale into account, and will result in an u
 
 
 
-## Reverse order
-If you want to sort in the reverse order you just have to call the  reverse() method. It leaverage the Java&nbsp;8 utility method.
-
-```Java
-NaturalComparator naturalComparator = new NaturalComparator();
-
-Comparator<String> comparator = naturalComparator.reverse();
-
-```
 
 # Summary
 
