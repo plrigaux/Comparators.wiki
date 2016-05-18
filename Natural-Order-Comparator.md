@@ -162,7 +162,7 @@ Here list of summaries
 
 
 
-
+## Base Factories
 <table>
 <tr><th>Case<th>Description<th>Example
 
@@ -181,7 +181,10 @@ This a can be useful is you want to sort in a definitive order similar string.
 <code>"Doc&nbsp;5.doc"&nbsp;&gt;&nbsp;"Doc5.doc"</code><br>
 <code>"Doc&nbsp;5.doc"&nbsp;&lt;&nbsp;"Doc05.doc"</code><br>
 <code>"Doc&nbsp;5.doc"&nbsp;&lt;&nbsp;"Doc05.2.doc""</code><br>
+</table>
 
+##Modifiers
+<table>
 <tr><td>LTRIM
 <td>Ignore leading white spaces at the beginning and the end of the string.
 <td> 
