@@ -69,8 +69,8 @@ The comparator compares numbers in the natural form order. Basically the order t
 Unlike some one liner scripts, the comparator doesn't transform the numeric string into a numeric value. 
 This provides two benefits, which are:
 
-1 Allowing numbers beyond the limits of the language native numeric type.
-1 Increasing processing performance. 
+1. Allowing numbers beyond the limits of the language native numeric type.
+1. Increasing processing performance. 
 
 ### Negative numbers
 
@@ -94,7 +94,7 @@ If those conditions aren't met, we can consider the hyphen as a mere separator.
 
 ### Decimal numbers
 
-The comparator takes also care of the decimal part of the number. Honestly, I don't know in real life when it can be useful, never the less for sake of consistency I decided to include this feature.
+The comparator takes also care of the decimal part of the number. Honestly, I don't know in real life when it can be useful, never the less for sake of consistency we decided to include this feature.
 
 ```
 "0.3" < "0.33" < "3.456456345634563423467" < "10" 
@@ -102,7 +102,7 @@ The comparator takes also care of the decimal part of the number. Honestly, I do
 
 ### Leading and tailing zeros
 
-As you know the leading and tailing zeros have no numerical significance, but it may have an aesthetic one. Zero padding can also be used to sort numerical value in natural order. The comparator will ignore leading and tailing zeros if PRIMARY mode chosen.
+As you know the leading and tailing zeros (after the decimal point) have no numerical significance, but it may have an aesthetic one. Zero padding can also be used to sort numerical value in natural order. The comparator will ignore leading and tailing zeros if PRIMARY mode chosen.
 
 ### Space handling
 
@@ -124,12 +124,10 @@ The comparator collapse series of continuous white spaces and treat then as one 
 The comparator can ignore white space at the beginning, at the end or at both end of the string.
 
 
-
 ### Custom comparator
 
 #### Internationalization (I18n)
 The comparator can be adjusted to compare compare strings lexicographically, according to a specific locale.
-
 
 
 The Collator class performs locale-sensitive String comparison. You use this class to build searching and sorting routines for natural language text.
