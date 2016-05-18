@@ -107,8 +107,8 @@ It considers string as negative number only if:
 
 1. an hyphen ('-') is ahead a digit AND 
 1. if the hyphen:
-  1. is at the begin of the string OR
-  1. there is a whitespace before the hyphen. 
+   1. is at the begin of the string OR
+   1. there is a whitespace before the hyphen. 
 
 If those conditions aren't met, we can consider the hyphen as a mere separator, as in `"Something-45"` or `"123-456"`. 
 
