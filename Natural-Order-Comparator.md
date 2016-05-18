@@ -63,7 +63,7 @@ Arrays.sort(array, comparator);
 The comparator compares numbers in the natural form order. Basically the order that we learned at school and we are used to.
 
 ```
- 0 < 1 < 3 < 10 < 23 < 134 < 123454634563472345345653456347
+ "0" < "1" < "3" < "10" < "23" < "134" < "12345463456347234534565345345643643647476347"
 ```
 
 Unlike some one liner scripts, the comparator doesn't transform the numeric string into a numeric value. 
@@ -83,7 +83,9 @@ It considers a negative number if an hyphen ('-') is ahead a digit and if the hy
 1. there is a whitespace before the hyphen. 
 
 ```
-"-456", " -43", "test  -467"
+Comparator<CharSequence> comp =  NaturalComparator.primary().negative()
+
+"-456" < "-43" < "-3" < "3" < "test -467" < "test 467"
 ```
 
 If those conditions aren't met, we can consider the hyphen as a mere separator.
@@ -164,14 +166,14 @@ Here list of summaries
 <table>
 <tr><th>Case<th>Description<th>Example
 
-<tr><td>PRIMARY
+<tr><td>primary()
 <td>Look only at the number numeric value. Treat leading and trailing zeros as non significant.
 <td>
 <code>"Doc&nbsp;5.doc"&nbsp;=&nbsp;"Doc5.doc"</code><br>
 <code>"Doc&nbsp;5.doc"&nbsp;=&nbsp;"Doc05.doc"</code><br>
 <code>"Doc&nbsp;5.doc"&nbsp;&lt;&nbsp;"Doc05.2.doc"</code><br>
 
-<tr><td>SECONDARY
+<tr><td>secondary()
 <td>If the string are <i>PRIMARY</i> equal, the comparator looks white spaces and leading and trailing zeros around numbers to differentiate them.<br>
 <br>
 This a can be useful is you want to sort in a definitive order similar string.
@@ -196,7 +198,7 @@ This a can be useful is you want to sort in a definitive order similar string.
 <td>
 <code>"Doc5.doc"&nbsp;=&nbsp;"&nbsp;&nbsp;Doc5.doc&nbsp;&nbsp;&nbsp;&nbsp;"</code><br>
 
-<tr><td>NEGATIVE_NUMBER
+<tr><td>negative()
 <td>Treat the hyphen before the number as negative.
 <td>
 <code>"-5"&nbsp;&lt;&nbsp;"-4"</code><br>
