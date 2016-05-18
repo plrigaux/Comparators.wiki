@@ -62,7 +62,7 @@ Arrays.sort(array, comparator);
 
 The comparator compares numbers in the natural form order. Basically the order that we learned at school and we are used to.
 
-```
+```java
  "0" < "1" < "3" < "10" < "23" < "134" < "12345463456347234534565345345643643647476347"
 ```
 
@@ -72,12 +72,30 @@ This provides two benefits, which are:
 1. Allowing numbers beyond the limits of the language native numeric type.
 1. Increasing processing performance. 
 
-### Negative numbers
+### Primary
+```java
+Comparator<CharSequence> comp =  NaturalComparator.primary()
 ```
+```java
+"Doc 5.doc" == "Doc5.doc" == "Doc05.doc" < "Doc05.2.doc" == "Doc05.02.doc"
+```
+### Secondary
+```java
+Comparator<CharSequence> comp =  NaturalComparator.secondary()
+```
+
+
+```java
+"Doc5.doc" < "Doc 5.doc" < "Doc05.doc" < "Doc05.2.doc" < "Doc05.02.doc"
+```
+### Negative numbers
+
+### Negative numbers
+```java
 Comparator<CharSequence> comp =  NaturalComparator.primary().negative()
 ```
 
-The comparator takes case of strings representing negative numbers. Which means concretely that it 
+The comparator handles strings representing negative numbers. Which means concretely that it 
 considers that "-10" is smaller than "-1".
 
 It considers a negative number if an hyphen ('-') is ahead a digit and if the hyphen:
@@ -86,19 +104,33 @@ It considers a negative number if an hyphen ('-') is ahead a digit and if the hy
 1. there is a whitespace before the hyphen. 
 
 If those conditions aren't met, we can consider the hyphen as a mere separator, as in `"Something-45"` or `"123-456"`. 
-```
 
 Example:
-```
+```java
 "-456" < "-43" < "-3" < "3" < "test -467" < "test 467"
 ```
 
 ### Decimal numbers
-
-The comparator takes also care of the decimal part of the number. Honestly, I don't know in real life when it can be useful, never the less for sake of consistency we decided to include this feature.
-
+```java
+Comparator<CharSequence> comp =  NaturalComparator.primary().decimal()
 ```
+The comparator also takes care of the number decimal part. Honestly, we don't know in real life example when it can be useful, never the less for sake of consistency we decided to include this feature.
+
+Example:
+```java
 "0.3" < "0.33" < "3.456456345634563423467" < "10" 
+```
+### Real numbers
+```java
+Comparator<CharSequence> comp = NaturalComparator.primary().real()
+//equivalent to
+Comparator<CharSequence> comp = NaturalComparator.primary().decimal().negative()
+```
+If you want to handle real numbers representations you can use both  `decimal()` and `negative()` modifiers or use `real()`.
+
+Example:
+```java
+"-123" < "-12" < "-1.1532456" < "-1.15" < "-1.1" < "-1" < "-0.99999999999" < "-0.99" < "-0.15" < "-0.1" < "0" < "0.1" < "0.15" < "1" < "1.1" < "1.15" < "11.1" < "11.67" < "11.6756745674" < "11.68" < "12" < "123"
 ```
 
 ### Leading and tailing zeros
@@ -141,14 +173,10 @@ Note that this method does not take locale into account, and will result in an u
 
 
 
-
-
-
-
 ## Reverse order
 If you want to sort in the reverse order you just have to call the  reverse() method. It leaverage the Java&nbsp;8 utility method.
 
-```java
+```Java
 NaturalComparator naturalComparator = new NaturalComparator();
 
 Comparator<String> comparator = naturalComparator.reverse();
