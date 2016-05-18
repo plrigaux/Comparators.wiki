@@ -105,7 +105,7 @@ considers that "-10" is smaller than "-1".
 
 It considers string as negative number only if: 
 
-1. an hyphen ('-') is ahead a digit AND 
+1. an __hyphen__ ('-') is ahead a digit AND 
 1. if the hyphen:
    1. is at the begin of the string OR
    1. there is a whitespace before the hyphen. 
@@ -121,12 +121,13 @@ Example:
 ```java
 Comparator<CharSequence> comp =  NaturalComparator.primary().decimal()
 ```
-The comparator also takes care of the number decimal part. It handles the portion after the dot '.' as decimal. 
+The comparator also takes care of the number decimal part. It handles the portion after the __dot__ '.' as decimal. 
 
 Example:
 ```java
 "0.3" < "0.33" < "3.456456345634563423467" < "10" 
 ```
+If `decimal()` modifier is not chosen, it the __dot__ as a mere separator.
 
 _Note:_ If `primary()` is chosen, the comparator ignores trailing zeros. This is not the case if `secondary()` mode is chosen.
 
@@ -147,13 +148,13 @@ Example:
 
 ## Space handling
 
-The comparator has different ways to handle white spaces.
+The comparator has different ways to handle whitespaces. See below for the description of allowed modifiers. 
 
-Note: for now the comparator only handle white spaces and NOT horizontal spaces the nonbraking space \u00A0.
+__Note:__ we use the same whitespace definition as Guava which refer to the latest Unicode standard, as illustrated [here](http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5Cp%7Bwhitespace%7D). This is not the same definition used by Java APIs.
 
 ### Space insensitive
 
-The comparator doesn't take in account any white spaces in the string.
+The comparator doesn't take in account any whitespaces in the string.
 
 
 ### Space repetition insensitive
