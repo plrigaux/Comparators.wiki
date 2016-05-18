@@ -60,18 +60,17 @@ Arrays.sort(array, comparator);
 
 ## Numbers
 
-The comparator compares numbers in the natural form order. Basically the order that we learned at school.
+The comparator compares numbers in the natural form order. Basically the order that we learned at school and we are used to.
 
 ```
  0 < 1 < 3 < 10 < 23 < 134 < 123454634563472345345653456347
-  
 ```
 
 Unlike some one liner scripts, the comparator doesn't transform the numeric string into a numeric value. 
-This have 2 benefits:
+This provides two benefits, which are:
 
-* Allows numbers beyond the limits of the language native numeric type
-* Increases calculation performance 
+1 Allowing numbers beyond the limits of the language native numeric type.
+1 Increasing processing performance. 
 
 ### Negative numbers
 
