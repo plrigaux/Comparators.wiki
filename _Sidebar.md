@@ -1,4 +1,4 @@
-asdf  * [Purpose](Home#purpose)
+  * [Purpose](Home#purpose)
   * [History](Home#history)
   * [Comparators](Home#comparators)
   * [Philosophy](Home#philosophy)
