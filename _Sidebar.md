@@ -1,5 +1,5 @@
 * [Natural-Order-Comparator](Natural-Order-Comparator)
-..* [Introduction](Natural-Order-Comparator#introduction)
+  * [Introduction](Natural-Order-Comparator#introduction)
 ..* [Description](Natural-Order-Comparator#description)
 ...* [Example](Natural-Order-Comparator#example)
 ..* [Numbers](Natural-Order-Comparator#numbers)
