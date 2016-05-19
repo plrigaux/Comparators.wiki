@@ -1,6 +1,6 @@
 # Purpose
 
-This is a library that provide a tool set  of comparators. 
+This is a library that provide different useful comparators for your common projects. 
 
 # History
 
@@ -39,7 +39,7 @@ The created comparators are immutable, in other word unchangeable. The advantage
 
 For the sake of performance, the library avoid to make string copy or manipulation for comparing strings. 
 
-For example, it's easy to make a comparator that ignore whitespaces as shown in the snippet bellow. 
+As your might already know, most one liner comparator rely on a string copy in the backend. For example, it's easy to make a comparator that ignore whitespaces as shown in the snippet bellow. 
 
 ```java
 s1.replace("\\s", "").compareTo(s2.replace("\\s", ""))
