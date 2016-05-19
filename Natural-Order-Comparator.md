@@ -208,21 +208,23 @@ Comparator<CharSequence> comp = NaturalComparator.primary().collator(collator);
 
 ### Custom Comparator
 ```java
-comparator(Comparator<CharSequence> compText);
+comparator(Comparator<CharSequence> comparator);
 ```
 
 You can use your own comparator for the apha portion of your string
 
 Example: 
-
-Using a comparator that ignore alpha portion of strings.
-```
+```java
+//A comparator that ignore alpha portion of strings.
 Comparator<CharSequence> compText = new Comparator<CharSequence>() {
   public int compare(CharSequence s1, CharSequence s2) {
     return 0;
   }
 };
+
 Comparator<CharSequence> comp = NaturalComparator.primary().comparator(compText);
 //Gives
 "Doc1" == "Alpha1" < "Doc2" == "Beta2" == "1Number" < "Doc3.doc"
 ```
+
+Also you can use the other comparators offered with this library. 
