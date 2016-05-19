@@ -1,3 +1,4 @@
+
 * [Home](Home)
   * [Purpose](Home#purpose)
   * [History](Home#history)
@@ -15,7 +16,6 @@
       * [Space repetition insensitive](Insensitive-Comparator#space-repetition-insensitive)
     * [Insensitive to characters repetitions](Insensitive-Comparator#insensitive-to-characters-repetitions)
     * [Trim](Insensitive-Comparator#trim)
-    * [Ignore Case Comparator](Insensitive-Comparator#ignore-case-comparator)
       * [Case insensitive](Insensitive-Comparator#case-insensitive)
 * [Natural Order Comparator](Natural-Order-Comparator)
   * [Introduction](Natural-Order-Comparator#introduction)
