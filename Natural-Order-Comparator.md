@@ -151,14 +151,14 @@ Comparator<CharSequence> comp = NaturalComparator.primary().real()
 "-123" < "-12" < "-1.1532456" < "-1.15" < "-1.1" < "-1" < "-0.99999999999" < "-0.99" < "-0.15" < "-0.1" < "0" < "0.1" < "0.15" < "1" < "1.1" < "1.15" < "11.1" < "11.67" < "11.6756745674" < "11.68" < "12" < "123"
 ```
 
-
-### Space trimming
+## Space trimming
 ```java
 leftTrim() rightTrim() trim()
 ```
 The comparator can ignore white spaces at the beginning with `leftTrim()`, at the end with `rightTrim()` or at both ends of the string with `trim()`.
 
-
+Note: we use the same whitespace definition as Guava which refer to the latest Unicode standard, as illustrated [here](http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5Cp%7Bwhitespace%7D). This is not the same definition used by Java.
+ 
 Example:
 ```java
 Comparator<CharSequence> comp = NaturalComparator.primary().leftTrim()
@@ -176,24 +176,19 @@ Comparator<CharSequence> comp = NaturalComparator.primary().trim()
 " Doc5.doc" == " Doc5.doc " == "Doc5.doc "
 ```
 
-## Custom comparator
-
-The non-numeric portion can be customized.
-
-
+## Collator
+```java
+collator(Collator collator);
 ```
-### Internationalization (I18n)
-```
-useCollator(collator);
-```
-The comparator can be adjusted to compare compare strings lexicographically, according to a specific locale. In other words in according to the desired language.
+Internationalization (I18n)
+The comparator can be adjusted to compare compare strings lexicographically, according to a specific locale. In other words in according to the desired language. It will be use to compare the apha portion of your string.
 
 The Collator class performs locale-sensitive String comparison. You use this class to build searching and sorting routines for natural language text. For more details, go to see this [Tutorial](https://docs.oracle.com/javase/tutorial/i18n/text/locale.html).
 
 Example for French:
 ```
 Collator collator = Collator.getInstance(new Locale("fr","FR"));
-Comparator<CharSequence> comp = NaturalComparator.primary().alphaCollator(collator);
+Comparator<CharSequence> comp = NaturalComparator.primary().collator(collator);
 //Gives
 "peach" < "pêche" < "péché" < "sin"
 ```
@@ -206,12 +201,12 @@ Comparator<CharSequence> comp = NaturalComparator.primary().collator(collator);
 "peach" < "péché" < "pêche" < "sin"
 ```
 
-### Custom Comparator
+## Custom Comparator
 ```java
 comparator(Comparator<CharSequence> comparator);
 ```
 
-You can use your own comparator for the apha portion of your string
+You can use your own comparator for the apha portion of your string.
 
 Example: 
 ```java
