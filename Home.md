@@ -64,8 +64,4 @@ The [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html) is
 
 The library wants to be more flexible and allows comparison of objects that implements the [CharSquence](https://docs.oracle.com/javase/8/docs/api/java/lang/CharSequence.html) interface. This allows to to be able to compare CharBuffer, StringBuilder, String and others without converting them prior to String.
 
-#Test
 
-#####test2
-
-##test3
