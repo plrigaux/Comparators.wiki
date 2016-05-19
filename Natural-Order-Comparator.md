@@ -55,9 +55,6 @@ Arrays.sort(array, comparator);
 // Gives: "z4.doc", "z101.doc", "z102.doc"
 
 ```
-
-# Numbers
-
 The comparator compares numbers in the natural form order. Basically the order that we learned at school and we are used to.
 
 ```java
@@ -70,6 +67,8 @@ This provides two benefits, which are:
 1. Allowing numbers beyond the limits of the language native numeric type.
 1. Increasing processing performance. 
 
+# Base Factories
+
 ## Primary
 ```java
 Comparator<CharSequence> comp =  NaturalComparator.primary()
@@ -77,23 +76,25 @@ Comparator<CharSequence> comp =  NaturalComparator.primary()
 
 The library extract, according to chosen modifiers (see below), the number from the string and compare _only_ its numeric value. It treats leading zeros and whitespaces as non significant.
 	
-
-
 Example:
 ```java
 "Doc 5.doc" == "Doc5.doc" == "Doc05.doc" < "Doc05.2.doc" == "Doc05.02.doc"
 ```
 ## Secondary
 ```java
-Comparator<CharSequence> comp =  NaturalComparator.secondary()
+secondary()
 ```
 Same as `primary()` with the exception that it looks at leading and trailing whitespaces and  zeros around numbers to differentiate them.
 
 Example:
 ```java
+Comparator<CharSequence> comp =  NaturalComparator.secondary()
+//Gives
 "Doc5.doc" < "Doc 5.doc" < "Doc05.doc" < "Doc05.2.doc" < "Doc05.02.doc"
 ```
 As you know the leading and tailing zeros (after the decimal point) have no numerical significance, but it may have an aesthetic one. Choosing `secondary()` a can be useful is you want to sort in a definitive order similar string number, like comparing software versions.
+
+#Modifiers
 
 ## Negative numbers
 ```java
@@ -145,21 +146,6 @@ Example:
 ```
 
 #Character handling modifier
-
-## Space handling
-
-The comparator has different ways to handle whitespaces. See below for the description of allowed modifiers. 
-
-__Note:__ we use the same whitespace definition as Guava which refer to the latest Unicode standard, as illustrated [here](http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5Cp%7Bwhitespace%7D). This is not the same definition used by Java APIs.
-
-### Space insensitive
-
-The comparator doesn't take in account any whitespaces in the string.
-
-
-### Space repetition insensitive
-
-The comparator collapse series of continuous white spaces and treat then as one space.
 
 ### Space trimming
 ```java
