@@ -1,3 +1,34 @@
-&nbsp;
-
-asdf asdf
+*[Natural-Order-Comparator]
+..* [Introduction](Natural-Order-Comparator#introduction)
+..* [Description](Natural-Order-Comparator#description)
+...* [Example](Natural-Order-Comparator#example)
+..* [Numbers](Natural-Order-Comparator#numbers)
+...* [Primary](Natural-Order-Comparator#primary)
+...* [Secondary](Natural-Order-Comparator#secondary)
+...* [Negative numbers](Natural-Order-Comparator#negative numbers)
+...* [Decimal numbers](Natural-Order-Comparator#decimal numbers)
+...* [Real numbers](Natural-Order-Comparator#real numbers)
+..* [Character handling modifier](Natural-Order-Comparator#character handling modifier)
+...* [Space handling](Natural-Order-Comparator#space handling)
+....* [Space insensitive](Natural-Order-Comparator#space insensitive)
+....* [Space repetition insensitive](Natural-Order-Comparator#space repetition insensitive)
+....* [Space trimming](Natural-Order-Comparator#space trimming)
+...* [Custom comparator](Natural-Order-Comparator#custom comparator)
+....* [Case insensitive](Natural-Order-Comparator#case insensitive)
+....* [Internationalization (I18n)](Natural-Order-Comparator#internationalization (i18n))
+....* [Custom Comparator](Natural-Order-Comparator#custom comparator)
+*[Insensitive-Comparator]
+..* [Insensitive Comparator](Insensitive-Comparator#insensitive comparator)
+...* [Insensitive to all ...](Insensitive-Comparator#insensitive to all ...)
+...* [Insensitive to characters repetitions](Insensitive-Comparator#insensitive to characters repetitions)
+...* [Trim](Insensitive-Comparator#trim)
+...* [Ignore Case Comparator](Insensitive-Comparator#ignore case comparator)
+*[Home]
+..* [Purpose](Home#purpose)
+..* [History](Home#history)
+..* [Comparators](Home#comparators)
+..* [Philosophy](Home#philosophy)
+...* [Immutability](Home#immutability)
+...* [Avoid string copy](Home#avoid string copy)
+...* [Provide the feature](Home#provide the feature)
+...* [Not just String](Home#not just string)
