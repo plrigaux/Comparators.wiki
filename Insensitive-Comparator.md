@@ -22,14 +22,29 @@ The comparator has different ways to handle whitespaces. See below for the descr
 __Note:__ we use the same whitespace definition as Guava which refer to the latest Unicode standard, as illustrated [here](http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5Cp%7Bwhitespace%7D). This is not the same definition used by Java APIs.
 
 ### Space insensitive
-
+```java
+onAllWhiteSpace()
+```
 The comparator doesn't take in account any whitespaces in the string.
 
+```java
+InsensitiveComparator.onAllWhiteSpace()
+//Gives
+" a b c " < "Doc  5.doc" == "Doc 5.doc" < "Doc5.doc" < "a b c" == "a  b   c" < "abc"
+```
 
 ### Space repetition insensitive
+```java
+onRepetitionWhiteSpace()
+```
 
 The comparator collapse series of continuous white spaces and treat then as one space.
 
+```java
+InsensitiveComparator.onRepetitionWhiteSpace()
+//Gives
+"Doc  5.doc" == "Doc 5.doc" == "Doc5.doc" < "abc" == "a b c" == "a  b   c" == " a b c "
+```
 ## Insensitive to characters repetitions
 
 The comparator can be insensitive to characters repetitions.
@@ -38,16 +53,16 @@ The comparator can be insensitive to characters repetitions.
 
 It allows the possibility to compare strings by not considering both string ends.
 
-## Ignore Case Comparator
-
-Note that this method does not take locale into account, and will result in an unsatisfactory ordering for certain locale. The java.text package provides collators to allow locale-sensitive ordering.
-
 ### Case insensitive
 ```java
-Comparator<CharSequence> ignoreCaseComp = CaseInsensitiveComparator.getInstance()
-Comparator<CharSequence> comp = NaturalComparator.primary().alphaComparator(ignoreCaseComp)
+ignoreCase()
 ```
 The comparator can be adjusted to compare strings ignoring case difference.
 
+__Note:__ that this method does not take locale into account, and will result in an unsatisfactory ordering for certain locale. The java.text package provides collators to allow locale-sensitive ordering.
+
 ```java
+InsensitiveComparator.ignoreCase()
+//Gives
 "Albert Einstein" == "albert einstein" < "Max Planck"
+```
