@@ -1,4 +1,4 @@
-*[Natural-Order-Comparator]
+*[Natural-Order-Comparator](Natural-Order-Comparator)
 ..* [Introduction](Natural-Order-Comparator#introduction)
 ..* [Description](Natural-Order-Comparator#description)
 ...* [Example](Natural-Order-Comparator#example)
@@ -17,13 +17,13 @@
 ....* [Case insensitive](Natural-Order-Comparator#case insensitive)
 ....* [Internationalization (I18n)](Natural-Order-Comparator#internationalization (i18n))
 ....* [Custom Comparator](Natural-Order-Comparator#custom comparator)
-*[Insensitive-Comparator]
+*[Insensitive-Comparator](Insensitive-Comparator)
 ..* [Insensitive Comparator](Insensitive-Comparator#insensitive comparator)
 ...* [Insensitive to all ...](Insensitive-Comparator#insensitive to all ...)
 ...* [Insensitive to characters repetitions](Insensitive-Comparator#insensitive to characters repetitions)
 ...* [Trim](Insensitive-Comparator#trim)
 ...* [Ignore Case Comparator](Insensitive-Comparator#ignore case comparator)
-*[Home]
+*[Home](Home)
 ..* [Purpose](Home#purpose)
 ..* [History](Home#history)
 ..* [Comparators](Home#comparators)
