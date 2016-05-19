@@ -21,3 +21,7 @@ The comparator can be insensitive to characters repetitions.
 ## Trim
 
 It allows the possibility to compare strings by not considering both string ends.
+
+## Ignore Case Comparator
+
+Note that this method does not take locale into account, and will result in an unsatisfactory ordering for certain locale. The java.text package provides collators to allow locale-sensitive ordering.
