@@ -190,11 +190,10 @@ The non-numeric portion can be customized.
 
 ### Case insensitive
 ```java
-Comparator<CharSequence> comp = NaturalComparator.primary().ignoreCase()
+Comparator<CharSequence> ignoreCaseComp = CaseInsensitiveComparator.getInstance()
+Comparator<CharSequence> comp = NaturalComparator.primary().alphaComparator(ignoreCaseComp)
 ```
 The comparator can be adjusted to compare strings ignoring case difference.
-
-Note that this method does not take locale into account, and will result in an unsatisfactory ordering for certain locale. The java.text package provides collators to allow locale-sensitive ordering.
 
 ```java
 "Albert Einstein" == "albert einstein" < "Max Planck"
@@ -218,4 +217,26 @@ Example for English:
 "peach" < "péché" < "pêche" < "sin"
 ```
 
-### Collator
+### Custom Comparator
+```
+Comparator<CharSequence> comp = NaturalComparator.primary().alphaComparator(compText);
+```
+
+You can create your own comparator for the apha portion of your string
+
+Example: 
+
+Using a comparator that ignore alpha portion of strings.
+```java
+Comparator<CharSequence> compText = new Comparator<CharSequence>() {
+  public int compare(CharSequence s1, CharSequence s2) {
+    return 0;
+  }
+};
+		
+```
+
+This case will output the following:
+```
+"Doc1" == "Alpha1" < "Doc2" == "Beta2" == "1Number" < "Doc3.doc"
+```
