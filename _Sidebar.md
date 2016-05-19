@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 * [Natural Order Comparator](Natural-Order-Comparator)
   * [Introduction](Natural-Order-Comparator#introduction)
   * [Description](Natural-Order-Comparator#description)
@@ -35,3 +36,6 @@
   * [Test](Home#test)
           * [test2](Home#test_test2)
     * [test3](Home#test3)
+=======
+ 
+>>>>>>> 690a01f29ba1a52c754539f84af65a148b527fb5
