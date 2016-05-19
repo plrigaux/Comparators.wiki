@@ -71,13 +71,15 @@ This provides two benefits, which are:
 
 ## Primary
 ```java
-Comparator<CharSequence> comp =  NaturalComparator.primary()
+primary()
 ```
 
 The library extract, according to chosen modifiers (see below), the number from the string and compare _only_ its numeric value. It treats leading zeros and whitespaces as non significant.
 	
 Example:
 ```java
+Comparator<CharSequence> comp =  NaturalComparator.primary()
+//Gives
 "Doc 5.doc" == "Doc5.doc" == "Doc05.doc" < "Doc05.2.doc" == "Doc05.02.doc"
 ```
 ## Secondary
@@ -98,7 +100,7 @@ As you know the leading and tailing zeros (after the decimal point) have no nume
 
 ## Negative numbers
 ```java
-Comparator<CharSequence> comp =  NaturalComparator.primary().negative()
+negative()
 ```
 
 The comparator handles strings representing negative numbers. Which means concretely that it 
@@ -115,17 +117,21 @@ If those conditions aren't met, we can consider the hyphen as a mere separator, 
 
 Example:
 ```java
+Comparator<CharSequence> comp =  NaturalComparator.primary().negative()
+//Gives
 "-456" < "-43" < "-3" < "3" < "test -467" < "test 467"
 ```
 
 ## Decimal numbers
 ```java
-Comparator<CharSequence> comp =  NaturalComparator.primary().decimal()
+decimal()
 ```
 The comparator also takes care of the number decimal part. It handles the portion after the __dot__ '.' as decimal. 
 
 Example:
 ```java
+Comparator<CharSequence> comp =  NaturalComparator.primary().decimal()
+//Gives
 "0.3" < "0.33" < "3.456456345634563423467" < "10" 
 ```
 If `decimal()` modifier is not chosen, it the __dot__ as a mere separator.
@@ -134,39 +140,39 @@ _Note:_ If `primary()` is chosen, the comparator ignores trailing zeros. This is
 
 ## Real numbers
 ```java
-Comparator<CharSequence> comp = NaturalComparator.primary().real()
-//equivalent to
-Comparator<CharSequence> comp = NaturalComparator.primary().decimal().negative()
+real()
 ```
 If you want to handle real numbers representations you can use both together `decimal()` with `negative()` or use only the `real()` modifier.
 
 Example:
 ```java
+Comparator<CharSequence> comp = NaturalComparator.primary().real()
+//Gives
 "-123" < "-12" < "-1.1532456" < "-1.15" < "-1.1" < "-1" < "-0.99999999999" < "-0.99" < "-0.15" < "-0.1" < "0" < "0.1" < "0.15" < "1" < "1.1" < "1.15" < "11.1" < "11.67" < "11.6756745674" < "11.68" < "12" < "123"
 ```
 
-#Character handling modifier
 
 ### Space trimming
 ```java
-Comparator<CharSequence> comp = NaturalComparator.primary().leftTrim()
-
-Comparator<CharSequence> comp = NaturalComparator.primary().rightTrim()
-
-Comparator<CharSequence> comp = NaturalComparator.primary().trim()
+leftTrim() rightTrim() trim()
 ```
 The comparator can ignore white spaces at the beginning with `leftTrim()`, at the end with `rightTrim()` or at both ends of the string with `trim()`.
 
 
 Example:
 ```java
-//leftTrim() gives: 
+Comparator<CharSequence> comp = NaturalComparator.primary().leftTrim()
+//Gives: 
 " Doc5.doc" < " Doc5.doc " == "Doc5.doc " 
-
-//rightTrim() gives: 
+```
+```java
+Comparator<CharSequence> comp = NaturalComparator.primary().rightTrim()
+//Gives: 
 " Doc5.doc" == " Doc5.doc " < "Doc5.doc "
-
-//trim() gives: 
+```
+```java
+Comparator<CharSequence> comp = NaturalComparator.primary().trim()
+//Gives: 
 " Doc5.doc" == " Doc5.doc " == "Doc5.doc "
 ```
 
@@ -174,20 +180,11 @@ Example:
 
 The non-numeric portion can be customized.
 
-### Case insensitive
-```java
-Comparator<CharSequence> ignoreCaseComp = CaseInsensitiveComparator.getInstance()
-Comparator<CharSequence> comp = NaturalComparator.primary().alphaComparator(ignoreCaseComp)
-```
-The comparator can be adjusted to compare strings ignoring case difference.
 
-```java
-"Albert Einstein" == "albert einstein" < "Max Planck"
 ```
 ### Internationalization (I18n)
 ```
-Collator collator = Collator.getInstance(new Locale("fr","FR"));
-Comparator<CharSequence> comp = NaturalComparator.primary().alphaCollator(collator);
+useCollator(collator);
 ```
 The comparator can be adjusted to compare compare strings lexicographically, according to a specific locale. In other words in according to the desired language.
 
@@ -195,34 +192,37 @@ The Collator class performs locale-sensitive String comparison. You use this cla
 
 Example for French:
 ```
+Collator collator = Collator.getInstance(new Locale("fr","FR"));
+Comparator<CharSequence> comp = NaturalComparator.primary().alphaCollator(collator);
+//Gives
 "peach" < "pêche" < "péché" < "sin"
 ```
 
 Example for English:
 ```
+Collator collator = Collator.getInstance(new Locale("en","EN"));
+Comparator<CharSequence> comp = NaturalComparator.primary().collator(collator);
+//Gives
 "peach" < "péché" < "pêche" < "sin"
 ```
 
 ### Custom Comparator
-```
-Comparator<CharSequence> comp = NaturalComparator.primary().alphaComparator(compText);
+```java
+comparator(Comparator<CharSequence> compText);
 ```
 
-You can create your own comparator for the apha portion of your string
+You can use your own comparator for the apha portion of your string
 
 Example: 
 
 Using a comparator that ignore alpha portion of strings.
-```java
+```
 Comparator<CharSequence> compText = new Comparator<CharSequence>() {
   public int compare(CharSequence s1, CharSequence s2) {
     return 0;
   }
 };
-		
-```
-
-This case will output the following:
-```
+Comparator<CharSequence> comp = NaturalComparator.primary().comparator(compText);
+//Gives
 "Doc1" == "Alpha1" < "Doc2" == "Beta2" == "1Number" < "Doc3.doc"
 ```
