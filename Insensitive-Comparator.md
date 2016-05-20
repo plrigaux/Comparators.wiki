@@ -12,10 +12,6 @@ Comparator<CharSequence> insensitiveComparator = InsensitiveComparator.onWhiteSp
 
 #Base Factories
 
-## Space handling
-
-The comparator has different ways to handle whitespaces. See below for the description of allowed modifiers. 
-
 ## Space insensitive
 ```java
 onAllWhiteSpace()
