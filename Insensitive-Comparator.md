@@ -73,13 +73,13 @@ __Note:__ we use the same whitespace definition as Guava which refer to the late
 Example:
 
 ```java
-Comparator<CharSequence> comp = NaturalComparator.primary().leftTrim()
+InsensitiveComparator.onNothing().leftTrim()
 //Gives: 
 " Doc5.doc" < " Doc5.doc " == "Doc5.doc " 
-Comparator<CharSequence> comp = NaturalComparator.primary().rightTrim()
+InsensitiveComparator.onNothing().rightTrim()
 //Gives: 
 " Doc5.doc" == " Doc5.doc " < "Doc5.doc "
-Comparator<CharSequence> comp = NaturalComparator.primary().trim()
+InsensitiveComparator.onNothing().trim()
 //Gives: 
 " Doc5.doc" == " Doc5.doc " == "Doc5.doc "
 ```
