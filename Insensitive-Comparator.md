@@ -6,22 +6,19 @@ we felt fair to extends this capacity to all chosen characters.
 
 The comparator leverage the Guava's [CharMatcher](https://github.com/google/guava/wiki/StringsExplained#charmatcher) to perform the character matching.
 
-```
+```java
 Comparator<CharSequence> insensitiveComparator = InsensitiveComparator.onWhiteSpace().trim();
 ```
 
-## Insensitive to all ...
+#Base Factories
 
-The comparator can be insensitive to all selected characters.
 
 
 ## Space handling
 
 The comparator has different ways to handle whitespaces. See below for the description of allowed modifiers. 
 
-__Note:__ we use the same whitespace definition as Guava which refer to the latest Unicode standard, as illustrated [here](http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5Cp%7Bwhitespace%7D). This is not the same definition used by Java APIs.
-
-### Space insensitive
+## Space insensitive
 ```java
 onAllWhiteSpace()
 ```
@@ -32,22 +29,30 @@ InsensitiveComparator.onAllWhiteSpace()
 //Gives
 " a b c " < "Doc  5.doc" == "Doc 5.doc" < "Doc5.doc" < "a b c" == "a  b   c" < "abc"
 ```
+__Note:__ we use the same whitespace definition as Guava which refer to the latest Unicode standard, as illustrated [here](http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5Cp%7Bwhitespace%7D). This is not the same definition used by Java APIs.
 
-### Space repetition insensitive
+## Space repetition insensitive
 ```java
-onRepetitionWhiteSpace()
+onAllWhiteSpace()
 ```
 
 The comparator collapse series of continuous white spaces and treat then as one space.
 
 ```java
-InsensitiveComparator.onRepetitionWhiteSpace()
+InsensitiveComparator.onAllWhiteSpace()
 //Gives
 "Doc  5.doc" == "Doc 5.doc" == "Doc5.doc" < "abc" == "a b c" == "a  b   c" == " a b c "
 ```
+
+## Insensitive to all ...
+
+The comparator can be insensitive to all selected characters.
+
 ## Insensitive to characters repetitions
 
 The comparator can be insensitive to characters repetitions.
+
+# Modifiers
 
 ## Trim
 
