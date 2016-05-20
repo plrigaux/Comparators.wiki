@@ -93,7 +93,7 @@ leftTrim(CharMatcher toTrim) rightTrim(CharMatcher toTrim) trim(CharMatcher toTr
 Trim on selected characters.
 
 
-### Case insensitive
+## Case insensitive
 ```java
 ignoreCase()
 ```
