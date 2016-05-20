@@ -44,13 +44,23 @@ InsensitiveComparator.onAllWhiteSpace()
 "Doc  5.doc" == "Doc 5.doc" == "Doc5.doc" < "abc" == "a b c" == "a  b   c" == " a b c "
 ```
 
-## Insensitive to all ...
+## Insensitive to selected character
 
 The comparator can be insensitive to all selected characters.
 
 ## Insensitive to characters repetitions
-
+```java
+onRepetition(char toIgnore)
+onRepetition(CharMatcher ignoreOn)
+```
 The comparator can be insensitive to characters repetitions.
+
+## Not Insensitive
+```java
+onNothing()
+```
+
+Provide a normal ASCII comparator. Useful for to apply the modifiers.
 
 # Modifiers
 
