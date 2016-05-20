@@ -12,8 +12,6 @@ Comparator<CharSequence> insensitiveComparator = InsensitiveComparator.onWhiteSp
 
 #Base Factories
 
-
-
 ## Space handling
 
 The comparator has different ways to handle whitespaces. See below for the description of allowed modifiers. 
@@ -44,8 +42,11 @@ InsensitiveComparator.onAllWhiteSpace()
 "Doc  5.doc" == "Doc 5.doc" == "Doc5.doc" < "abc" == "a b c" == "a  b   c" == " a b c "
 ```
 
-## Insensitive to selected character
-
+## Insensitive to selected characters
+```java
+onAll(char toIgnore)
+onAll(CharMatcher toIgnore)
+```
 The comparator can be insensitive to all selected characters.
 
 ## Insensitive to characters repetitions
@@ -53,7 +54,7 @@ The comparator can be insensitive to all selected characters.
 onRepetition(char toIgnore)
 onRepetition(CharMatcher ignoreOn)
 ```
-The comparator can be insensitive to characters repetitions.
+The comparator can be insensitive to selected characters repetitions.
 
 ## Not Insensitive
 ```java
