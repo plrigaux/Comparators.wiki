@@ -61,9 +61,28 @@ Provide a normal ASCII comparator. Useful for to apply the modifiers.
 
 # Modifiers
 
-## Trim
+Space trimming
+```java
+leftTrim() rightTrim() trim()
+```
 
-It allows the possibility to compare strings by not considering both string ends.
+The comparator can ignore white spaces at the beginning with leftTrim(), at the end with rightTrim() or at both ends of the string with trim().
+
+__Note:__ we use the same whitespace definition as Guava which refer to the latest Unicode standard, as illustrated here. This is not the same definition used by Java.
+
+Example:
+
+```java
+Comparator<CharSequence> comp = NaturalComparator.primary().leftTrim()
+//Gives: 
+" Doc5.doc" < " Doc5.doc " == "Doc5.doc " 
+Comparator<CharSequence> comp = NaturalComparator.primary().rightTrim()
+//Gives: 
+" Doc5.doc" == " Doc5.doc " < "Doc5.doc "
+Comparator<CharSequence> comp = NaturalComparator.primary().trim()
+//Gives: 
+" Doc5.doc" == " Doc5.doc " == "Doc5.doc "
+```
 
 ### Case insensitive
 ```java
