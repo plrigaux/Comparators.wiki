@@ -61,7 +61,7 @@ Provide a normal ASCII comparator. Useful for to apply the modifiers.
 
 # Modifiers
 
-Space trimming
+##Space trimming
 ```java
 leftTrim() rightTrim() trim()
 ```
@@ -83,6 +83,15 @@ InsensitiveComparator.onNothing().trim()
 //Gives: 
 " Doc5.doc" == " Doc5.doc " == "Doc5.doc "
 ```
+
+##Characters trimming
+```java
+leftTrim(char toTrim) rightTrim(char toTrim) trim(char toTrim)
+leftTrim(CharMatcher toTrim) rightTrim(CharMatcher toTrim) trim(CharMatcher toTrim)
+```
+
+Trim on selected characters.
+
 
 ### Case insensitive
 ```java
